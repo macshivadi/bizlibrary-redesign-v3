@@ -208,8 +208,8 @@ def render_page(
     <div class="footer-bottom">
       <div>© 2026 BizLibrary · All rights reserved.</div>
       <div style="display:flex;gap:20px;flex-wrap:wrap">
-        <a href="https://content-api.bizlibrary.com/latest/document/index.html" target="_blank" rel="noopener">Content API Docs</a>
-        <a href="https://scim-api.bizlibrary.com/prod/about/index.html?urls.primaryName=scim-api-dev" target="_blank" rel="noopener">SCIM API Docs</a>
+        <a href="https://macshivadi.github.io/bizlibrary-content-api-docs/" target="_blank" rel="noopener">Content API Docs</a>
+        <a href="https://macshivadi.github.io/bizlibrary-scim-api-docs/" target="_blank" rel="noopener">SCIM API Docs</a>
         <a href="{u("contact.html")}">Legal &amp; Privacy</a>
       </div>
     </div>

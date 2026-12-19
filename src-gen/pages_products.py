@@ -784,7 +784,7 @@ def build_product_pages():
           <li><span class="m">GET · POST</span><div><span class="p">/{billing_id}/registrations &amp; /export</span><span class="d">Inspect registrations and export catalog packages</span></div></li>
         </ul>
         <div style="margin-top:22px">
-          <a class="quiet" href="https://content-api.bizlibrary.com/latest/document/index.html" target="_blank" rel="noopener">Open Content API Swagger docs <span class="arrow">→</span></a>
+          <a class="quiet" href="https://macshivadi.github.io/bizlibrary-content-api-docs/" target="_blank" rel="noopener">Open Content API Swagger docs <span class="arrow">→</span></a>
         </div>
       </div>
 
@@ -809,7 +809,7 @@ def build_product_pages():
           <span class="b">Training History</span>
         </div>
         <div style="margin-top:22px">
-          <a class="quiet" href="https://scim-api.bizlibrary.com/prod/about/index.html?urls.primaryName=scim-api-dev" target="_blank" rel="noopener">Open SCIM API Swagger docs <span class="arrow">→</span></a>
+          <a class="quiet" href="https://macshivadi.github.io/bizlibrary-scim-api-docs/" target="_blank" rel="noopener">Open SCIM API Swagger docs <span class="arrow">→</span></a>
         </div>
       </div>
     </div>
