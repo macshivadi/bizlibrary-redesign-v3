@@ -438,6 +438,12 @@ footer ul a:hover{color:#fff}
   .trust{white-space:normal;flex-wrap:wrap}
   .api .code,.apibox .code{font-size:10.6px}
 }
+/* Desktop: keep Legal & Privacy clear of the Ask Libby pill */
+@media (min-width:821px){ footer{padding-bottom:96px} }
+@media (max-width:820px){
+  /* Bottom clearance: copyright + API docs row sits above the fixed demo bar and Ask Libby */
+  footer{padding-bottom:calc(150px + env(safe-area-inset-bottom, 0px))}
+}
 </style>
 </head>
 <body>

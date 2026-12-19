@@ -150,3 +150,13 @@ body.v3 .libby-launcher:hover { background: var(--canvas); }
   body.v3 .hero.compact::after, body.v3 .dark-hero::after, body.v3 .dev-hero::after,
   body.v3 main > section.section.canvas:first-child::after { width: 420px; height: 420px; right: -140px; }
 }
+
+/* Bottom clearance on mobile/tablet: footer copyright + API docs row sits above the fixed demo bar and Ask Libby */
+@media (max-width: 900px) {
+  body.v3 .footer { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* Desktop: keep the footer bottom row clear of the Ask Libby pill */
+@media (min-width: 901px) {
+  body.v3 .footer { padding-bottom: 96px; }
+}

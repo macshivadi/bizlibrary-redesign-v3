@@ -86,7 +86,8 @@
   body { padding-bottom: 0; }
 }
 
-html,body{overflow-x:clip}
+/* keep horizontal clip on body only; clipping html too can disturb root scrolling on mobile WebKit */
+body{overflow-x:clip}
 @media (max-width: 820px){ .dropdown{display:none} }
 
 .drawer:not(.open){visibility:hidden}
@@ -101,4 +102,9 @@ html,body{overflow-x:clip}
 @media (max-width: 820px) {
   .libby[data-libby] { bottom: 14px; transition: bottom .24s ease; }
   body:has(.mobile-sticky-cta.visible) .libby[data-libby] { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* Bottom clearance: keep the footer's copyright + API docs row above the fixed mobile demo bar and Ask Libby */
+@media (max-width: 820px) {
+  footer { padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
 }
