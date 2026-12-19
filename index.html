@@ -76,6 +76,10 @@ h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.11
 .chip[aria-pressed="true"] .ck{background:var(--em);border-color:var(--em)}
 .chip[aria-pressed="true"] .ck svg{opacity:1}
 .chip .ck svg{opacity:0}
+.focus-line{display:block;width:fit-content;max-width:100%;margin-top:12px;font-size:14px;font-weight:600;color:var(--cta);line-height:1.4}
+.focus-line:hover{text-decoration:underline}
+.focus-line .arr{display:inline-block;white-space:nowrap;transition:transform .15s}
+.focus-line:hover .arr{transform:translateX(2px)}
 .hcta{display:flex;align-items:center;gap:14px;margin-top:26px}
 .trust{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:13.5px;color:var(--slate);font-weight:500;white-space:nowrap}
 .trust .g2{white-space:nowrap}
@@ -558,10 +562,11 @@ footer ul a:hover{color:#fff}
           <button class="chip" data-focus="leadership" aria-pressed="false"><span class="ck"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Leadership Development</button>
           <button class="chip" data-focus="upskilling" aria-pressed="false"><span class="ck"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M2 6.3l2.6 2.6L10 3.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Upskilling &amp; Reskilling</button>
         </div>
+        <a class="focus-line" id="focusLine" href="solutions/compliance.html" aria-live="polite"><span id="focusLineT">Modern compliance programs that are so much more than checking the box <span class="arr" aria-hidden="true">→</span></span></a>
       </div>
 
       <div class="hcta">
-        <a class="btn btn-cta btn-lg" href="demo.html">Book a Personalized Demo <span class="arr">→</span></a>
+        <a class="btn btn-cta btn-lg" id="heroDemo" href="demo.html?focus=compliance">Book a Personalized Demo <span class="arr">→</span></a>
         <a class="btn btn-ghost btn-lg" href="#platform"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="#008932" stroke-width="1.8"/><path d="M10 8.5l5.5 3.5-5.5 3.5z" fill="#008932"/></svg>See the platform</a>
       </div>
       <div class="trust">
@@ -1059,23 +1064,22 @@ footer ul a:hover{color:#fff}
   }
   document.querySelectorAll('.win .tab').forEach(function(t){t.addEventListener('click', function(){showPane(t.dataset.pane)})});
 
+  // Buyer-intent chips: set focus only. They never change the product tabs or the 3 bottom cards.
   var focus = {
-    compliance:{pane:'lms', k:'Content Library', t:'13,000+ expert authored courses', d:'on compliance, skills &amp; leadership', rk:'Assignment Status', rv:'79%<small>completion</small>', rd:'Track training with confidence'},
-    onboarding:{pane:'content', k:'Employee Onboarding', t:'Create a Wow-Worthy Onboarding Experience', d:'Structured onboarding programs', rk:'Onboarding', rv:'Days<small>not months</small>', rd:'Up and running in days — not months'},
-    leadership:{pane:'ready', k:'Leadership Development', t:'Develop Leaders at Every Level', d:'First-time manager development', rk:'BizReady', rv:'86<small>/100</small>', rd:'Performance Coaching'},
-    upskilling:{pane:'content', k:'Upskilling &amp; Reskilling', t:'Upskill &amp; reskill learners at the speed of light', d:'without the admin acrobatics', rk:'Content Library', rv:'13,000<small>+ courses</small>', rd:'Fresh, relevant training'}
+    compliance:{href:'solutions/compliance.html', t:'Modern compliance programs that are so much more than checking the box'},
+    onboarding:{href:'solutions/onboarding.html', t:'Create a Wow-Worthy Onboarding Experience'},
+    leadership:{href:'solutions/leadership.html', t:'Develop Leaders at Every Level'},
+    upskilling:{href:'solutions/upskilling.html', t:'Learning programs that ignite employee performance and productivity'}
   };
   document.querySelectorAll('.chip').forEach(function(c){
     c.addEventListener('click', function(){
       document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed', x===c)});
-      var f = focus[c.dataset.focus];
-      showPane(f.pane);
-      document.getElementById('callLibK').innerHTML = f.k;
-      document.getElementById('callLibT').innerHTML = f.t;
-      document.getElementById('callLibD').innerHTML = f.d;
-      document.getElementById('callRepK').innerHTML = f.rk;
-      document.getElementById('callRepV').innerHTML = f.rv;
-      document.getElementById('callRepD').innerHTML = f.rd;
+      var key = c.dataset.focus, f = focus[key];
+      if (!f) return;
+      var line = document.getElementById('focusLine');
+      line.setAttribute('href', f.href);
+      document.getElementById('focusLineT').innerHTML = f.t + ' <span class="arr" aria-hidden="true">→</span>';
+      document.getElementById('heroDemo').setAttribute('href', 'demo.html?focus=' + key);
     });
   });
 

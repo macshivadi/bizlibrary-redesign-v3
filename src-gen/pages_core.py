@@ -303,6 +303,7 @@ def build_core_pages():
       <div class="form-card">
         <form data-interactive-form="demo-confirm">
           <h2 style="font-size:28px;margin-bottom:6px">Book a Demo</h2>
+          <p id="focus-note" hidden style="display:none;align-items:center;gap:8px;margin:0 0 18px;padding:8px 14px;border-radius:999px;background:#EAF6EE;border:1px solid #CFE8D8;color:#0B6B2C;font-size:13.5px;font-weight:600"><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#00AB3F;flex:none"></span><span>Focus: <span data-focus-label></span></span></p>
           <p style="font-size:14px;color:var(--muted);margin-bottom:22px">Submit your email and a learning expert will reach out within one business day.</p>
           <div class="form-grid">
             <div class="field"><label for="d-name">Full name</label><input id="d-name" name="name" type="text" placeholder="Jordan Taylor" required></div>
@@ -354,6 +355,7 @@ def build_core_pages():
     "Michelle M. · Director of T&amp;D"
 )}
 '''
+    demo_body = demo_body + "<script>\n/* Pre-fill the demo request from ?focus= passed by the homepage buyer-intent chips. No copy changes. */\n(function(){\n  var f = new URLSearchParams(location.search).get('focus');\n  var map = {\n    compliance: {label: 'Compliance & Safety', option: 'Compliance & Audit Automation'},\n    onboarding: {label: 'Employee Onboarding'},\n    leadership: {label: 'Leadership Development', option: 'Leadership & Manager Coaching'},\n    upskilling: {label: 'Upskilling & Reskilling'}\n  };\n  if (!f || !map[f]) return;\n  var sel = document.getElementById('d-focus');\n  if (sel && map[f].option) {\n    Array.prototype.forEach.call(sel.options, function(o){ o.selected = (o.text === map[f].option); });\n  }\n  var note = document.getElementById('focus-note');\n  if (note) {\n    note.querySelector('[data-focus-label]').textContent = map[f].label;\n    note.hidden = false;\n    note.style.display = 'inline-flex';\n  }\n})();\n</script>\n"
     pages["demo.html"] = render_page(
         title="Request a Demo — BizLibrary",
         description="Schedule a 20-minute personalized BizLibrary walkthrough covering BizLMS, BizReady AI roleplay, Content Libraries, and enterprise APIs.",

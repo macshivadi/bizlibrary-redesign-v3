@@ -151,6 +151,7 @@
       <div class="form-card">
         <form data-interactive-form="demo-confirm">
           <h2 style="font-size:28px;margin-bottom:6px">Book a Demo</h2>
+          <p id="focus-note" hidden style="display:none;align-items:center;gap:8px;margin:0 0 18px;padding:8px 14px;border-radius:999px;background:#EAF6EE;border:1px solid #CFE8D8;color:#0B6B2C;font-size:13.5px;font-weight:600"><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#00AB3F;flex:none"></span><span>Focus: <span data-focus-label></span></span></p>
           <p style="font-size:14px;color:var(--muted);margin-bottom:22px">Submit your email and a learning expert will reach out within one business day.</p>
           <div class="form-grid">
             <div class="field"><label for="d-name">Full name</label><input id="d-name" name="name" type="text" placeholder="Jordan Taylor" required></div>
@@ -210,6 +211,29 @@
     </div>
   </div>
 </section>
+<script>
+/* Pre-fill the demo request from ?focus= passed by the homepage buyer-intent chips. No copy changes. */
+(function(){
+  var f = new URLSearchParams(location.search).get('focus');
+  var map = {
+    compliance: {label: 'Compliance & Safety', option: 'Compliance & Audit Automation'},
+    onboarding: {label: 'Employee Onboarding'},
+    leadership: {label: 'Leadership Development', option: 'Leadership & Manager Coaching'},
+    upskilling: {label: 'Upskilling & Reskilling'}
+  };
+  if (!f || !map[f]) return;
+  var sel = document.getElementById('d-focus');
+  if (sel && map[f].option) {
+    Array.prototype.forEach.call(sel.options, function(o){ o.selected = (o.text === map[f].option); });
+  }
+  var note = document.getElementById('focus-note');
+  if (note) {
+    note.querySelector('[data-focus-label]').textContent = map[f].label;
+    note.hidden = false;
+    note.style.display = 'inline-flex';
+  }
+})();
+</script>
 
 </main>
 
