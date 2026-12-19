@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BizLibrary Developers — Content API v1.1 & SCIM API v1.2</title>
+  <meta name="description" content="Build BizLibrary into your learning and identity stack with Content API v1.1, SCIM API v1.2, and upcoming BizReady & Reporting APIs.">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Catamaran:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/v3.css">
+</head>
+<body class="v3">
+
+<header class="nav v3-nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img class="wm" src="../assets/bzl-wordmark.svg" alt="BizLibrary"></a>
+    <nav class="nav-links" aria-label="Primary">
+      <div class="nav-item">
+        <button type="button" class="nav-trigger" aria-expanded="false">Platform <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6l4 4 4-4"/></svg></button>
+        <div class="dropdown">
+          <div class="dd-group-title">BizLibrary Platform</div>
+          <a class="dd-link" href="../products/bizlms.html"><b>BizLMS</b><span>Modern AI-powered LMS that’s easy to use &amp; built to scale</span></a>
+          <a class="dd-link" href="../products/bizready.html"><b>BizReady</b><span>AI-powered Practice &amp; Coaching</span></a>
+          <a class="dd-link" href="../products/content-libraries.html"><b>Content Library</b><span>13,000+ expert authored courses on compliance, skills &amp; leadership</span></a>
+          <a class="dd-link" href="../products/bizskills.html"><b>BizSkills</b><span>AI-powered Skills Development</span></a>
+          <a class="dd-link" href="../products/bizai.html"><b>BizAI</b><span>Artificial intelligence woven throughout the learning experience</span></a>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <button type="button" class="nav-trigger" aria-expanded="false">Solutions <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6l4 4 4-4"/></svg></button>
+        <div class="dropdown wide">
+          <div>
+            <div class="dd-group-title">By Use Case</div>
+            <a class="dd-link" href="../solutions/compliance.html"><b>Compliance &amp; Safety Training</b><span>Modern compliance programs that are so much more than checking the box</span></a>
+            <a class="dd-link" href="../solutions/onboarding.html"><b>Employee Onboarding</b><span>Create a Wow-Worthy Onboarding Experience</span></a>
+            <a class="dd-link" href="../solutions/leadership.html"><b>Leadership Development</b><span>Develop Leaders at Every Level</span></a>
+            <a class="dd-link" href="../solutions/sales-enablement.html"><b>Sales &amp; Customer Service</b><span>Retain Your Reps &amp; Create an A+ Customer Experience</span></a>
+            <a class="dd-link" href="../solutions/upskilling.html"><b>Employee Development</b><span>Learning programs that ignite employee performance and productivity</span></a>
+          </div>
+          <div>
+            <div class="dd-group-title">By Industry</div>
+            <a class="dd-link" href="../industries/manufacturing.html"><b>Manufacturing</b><span>Train for Safety. Develop for Performance.</span></a>
+            <a class="dd-link" href="../industries/healthcare.html"><b>Healthcare</b><span>Engaging and Comprehensive Online Training to Overcome Tough Business Challenges</span></a>
+            <a class="dd-link" href="../industries/financial-services.html"><b>Financial Services</b><span>All Your Financial Services Training. In One Platform.</span></a>
+            <a class="dd-link" href="../industries/retail.html"><b>Retail Trade</b><span>Retail Employee Training Built for the Sales Floor.</span></a>
+            <a class="dd-link" href="../industries/public-sector.html"><b>Workplace Safety</b><span>Keep Your Employees Safe with BizLibrary</span></a>
+          </div>
+        </div>
+      </div>
+
+      <a class="nav-link" href="../products/bizready.html">BizReady</a>
+      <a class="nav-link active" href="../developers/index.html">Developers</a>
+      <a class="nav-link" href="../customers/index.html">Customers</a>
+      <a class="nav-link" href="../why-bizlibrary.html">Why BizLibrary</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="signin" href="../contact.html#support">Client Login</a>
+      <a class="btn" href="../demo.html">Request a Demo</a>
+    </div>
+
+    <button type="button" class="menu-btn" aria-label="Open navigation menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="drawer-backdrop" aria-hidden="true"></div>
+<aside class="drawer" aria-label="Mobile navigation">
+  <div class="drawer-head">
+    <a class="brand" href="../index.html"><img class="wm" src="../assets/bzl-wordmark.svg" alt="BizLibrary"></a>
+    <button type="button" class="drawer-close" aria-label="Close navigation menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <div class="drawer-acc open">
+      <button type="button" class="drawer-acc-btn">Platform <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6l4 4 4-4"/></svg></button>
+      <div class="drawer-acc-panel">
+        <a class="drawer-sub-link" href="../products/bizlms.html">BizLMS</a>
+        <a class="drawer-sub-link" href="../products/bizready.html">BizReady AI Roleplay</a>
+        <a class="drawer-sub-link" href="../products/content-libraries.html">Content Libraries</a>
+        <a class="drawer-sub-link" href="../products/bizskills.html">BizSkills</a>
+        <a class="drawer-sub-link" href="../products/bizai.html">BizAI</a>
+      </div>
+    </div>
+    <div class="drawer-acc">
+      <button type="button" class="drawer-acc-btn">Solutions <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6l4 4 4-4"/></svg></button>
+      <div class="drawer-acc-panel">
+        <div class="drawer-sub-label">Use Cases</div>
+        <a class="drawer-sub-link" href="../solutions/compliance.html">Compliance &amp; Safety</a>
+        <a class="drawer-sub-link" href="../solutions/onboarding.html">Employee Onboarding</a>
+        <a class="drawer-sub-link" href="../solutions/leadership.html">Leadership Development</a>
+        <a class="drawer-sub-link" href="../solutions/sales-enablement.html">Sales &amp; Customer Service</a>
+        <a class="drawer-sub-link" href="../solutions/upskilling.html">Employee Development</a>
+        <div class="drawer-sub-label">Industries</div>
+        <a class="drawer-sub-link" href="../industries/manufacturing.html">Manufacturing</a>
+        <a class="drawer-sub-link" href="../industries/healthcare.html">Healthcare</a>
+        <a class="drawer-sub-link" href="../industries/financial-services.html">Financial Services</a>
+        <a class="drawer-sub-link" href="../industries/retail.html">Retail Trade</a>
+        <a class="drawer-sub-link" href="../industries/public-sector.html">Workplace Safety</a>
+      </div>
+    </div>
+    <a class="drawer-direct" href="../products/bizready.html">BizReady</a>
+    <a class="drawer-direct" href="../developers/index.html">Developers &amp; APIs</a>
+    <a class="drawer-direct" href="../customers/index.html">Customers</a>
+    <a class="drawer-direct" href="../pricing.html">Pricing</a>
+    <a class="drawer-direct" href="../why-bizlibrary.html">Why BizLibrary</a>
+    <a class="drawer-direct" href="../contact.html">Contact</a>
+  </div>
+  <div class="drawer-foot">
+    <a class="btn" href="../demo.html">Request a Demo</a>
+    <a class="btn ghost-light" href="../contact.html#support">Client Support &amp; Sign in</a>
+  </div>
+</aside>
+
+<main>
+
+<section class="dev-hero">
+  <div class="wrap-wide">
+    <div>
+      <div class="eyebrow">BizLibrary Developers</div>
+      <h1>Build BizLibrary directly into your learning stack.</h1>
+      <p class="sub">Integrate 13,000+ courses into any LMS via Content API v1.1 and automate Users, Groups, and Training History with SCIM API v1.2.</p>
+      <div class="cta-row left">
+        <a class="btn lg" href="../demo.html">Request API Access</a>
+        <a class="quiet" href="#api-pillars">Explore API Specs <span class="arrow">→</span></a>
+      </div>
+      <div class="hchips">
+        <span>Content API v1.1</span>
+        <span>SCIM API v1.2</span>
+        <span>x-api-key</span>
+        <span>JSON:API</span>
+      </div>
+    </div>
+
+    <div class="explorer" data-api-explorer>
+      <div class="ex-top">
+        <div class="eps" role="tablist" aria-label="API endpoints">
+          <button type="button" class="ep-btn on" data-ep="courses"><b class="g">GET</b>/{billing_id}/courses</button>
+          <button type="button" class="ep-btn" data-ep="launch"><b class="p">POST</b>/{billing_id}/courses/{code}/launch</button>
+          <button type="button" class="ep-btn" data-ep="scim"><b class="p">POST</b>/{billing_id}/scim/v2/Users/.search</button>
+        </div>
+      </div>
+      <div class="ex-body">
+        <div class="pane">
+          <div class="pane-head">
+            <span data-api-req-title>REQUEST · CONTENT API v1.1</span>
+            <div class="pane-controls">
+              <div class="langs" role="tablist" aria-label="Code language">
+                <button type="button" class="lang-btn on" data-lang="curl">cURL</button>
+                <button type="button" class="lang-btn" data-lang="csharp">C#</button>
+                <button type="button" class="lang-btn" data-lang="node">Node.js</button>
+              </div>
+              <button type="button" class="copy-btn" data-api-copy>Copy</button>
+            </div>
+          </div>
+          <pre data-api-req-code></pre>
+        </div>
+        <div class="pane">
+          <div class="pane-head">
+            <span data-api-res-title>RESPONSE · JSON:API</span>
+            <span class="ok">200 OK</span>
+          </div>
+          <pre data-api-res-code></pre>
+        </div>
+      </div>
+      <div class="ex-foot">
+        <span><b>Content API:</b> https://content-api.bizlibrary.com/latest</span>
+        <span><b>SCIM 2.0:</b> https://scim-api.bizlibrary.com/prod</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="api-pillars">
+  <div class="wrap">
+    <div class="ch-head">
+      <div>
+        <div class="eyebrow">Two core APIs · Available now</div>
+        <h2>Everything you need to connect learning and identity.</h2>
+      </div>
+      <div>
+        <p>Two focused production APIs cover the jobs enterprise engineering teams ask for most: syncing BizLibrary content into your LMS, and keeping users, groups, and training history in sync.</p>
+      </div>
+    </div>
+
+    <div class="pgrid">
+      <div class="pillar">
+        <div class="pillar-top">
+          <h3>Content API v1.1</h3>
+          <span class="badge">Available now</span>
+        </div>
+        <div class="base-url">Base URL · <b>https://content-api.bizlibrary.com/latest</b></div>
+        <div class="base-url">Auth · <b>x-api-key</b> header · Format · <b>JSON:API</b></div>
+        <p>Search and filter your licensed catalog, fetch course metadata and poster artwork, generate secure launch sessions, and track learner registrations.</p>
+        <ul class="eplist">
+          <li><span class="m">GET</span><div><span class="p">/{billing_id}/courses</span><span class="d">Search, filter, facet, and paginate licensed courses</span></div></li>
+          <li><span class="m">POST</span><div><span class="p">/{billing_id}/courses/{code}/launch</span><span class="d">Create a secure course launch session for a learner</span></div></li>
+          <li><span class="m">GET</span><div><span class="p">/{billing_id}/courses/{code}/launch_link/{standard}</span><span class="d">Retrieve SCORM / xAPI launch links and poster assets</span></div></li>
+          <li><span class="m">GET · POST</span><div><span class="p">/{billing_id}/registrations &amp; /export</span><span class="d">Inspect registrations and export catalog packages</span></div></li>
+        </ul>
+        <div style="margin-top:22px">
+          <a class="quiet" href="https://content-api.bizlibrary.com/latest/document/index.html" target="_blank" rel="noopener">Open Content API Swagger docs <span class="arrow">→</span></a>
+        </div>
+      </div>
+
+      <div class="pillar">
+        <div class="pillar-top">
+          <h3>SCIM API v1.2</h3>
+          <span class="badge">Available now</span>
+        </div>
+        <div class="base-url">Base URL · <b>https://scim-api.bizlibrary.com/prod</b></div>
+        <div class="base-url">Auth · <b>x-api-key</b> header, or <b>Authorization</b> on <b>/oauth/</b> routes</div>
+        <p>Manage Users and Groups from your identity provider, and query learner Training History—including in-progress and completed course statuses.</p>
+        <ul class="eplist">
+          <li><span class="m">GET · POST</span><div><span class="p">/{billing_id}/scim/v2/{resource_type}</span><span class="d">List or create Users and Groups</span></div></li>
+          <li><span class="m">POST</span><div><span class="p">/{billing_id}/scim/v2/{resource_type}/.search</span><span class="d">Query Users, Groups, and Training History</span></div></li>
+          <li><span class="m">GET · PUT · PATCH</span><div><span class="p">/{billing_id}/scim/v2/{resource_type}/{id}</span><span class="d">Read or update user and group records</span></div></li>
+          <li><span class="m">GET</span><div><span class="p">/{billing_id}/scim/v2/ServiceProviderConfig</span><span class="d">Plus ResourceTypes and Schemas discovery</span></div></li>
+        </ul>
+        <div class="idp-row">
+          <span class="lbl">Resources</span>
+          <span class="b">Users</span>
+          <span class="b">Groups</span>
+          <span class="b">Training History</span>
+        </div>
+        <div style="margin-top:22px">
+          <a class="quiet" href="https://scim-api.bizlibrary.com/prod/about/index.html?urls.primaryName=scim-api-dev" target="_blank" rel="noopener">Open SCIM API Swagger docs <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section canvas" id="ecosystem">
+  <div class="wrap">
+    <div class="ch-head" style="margin-bottom:24px">
+      <div>
+        <div class="eyebrow">Expanding API ecosystem</div>
+        <h2>A platform built to grow.</h2>
+      </div>
+      <div>
+        <p>The same authentication, security, and developer experience will extend to the next set of BizLibrary APIs.</p>
+      </div>
+    </div>
+    <div class="eco-grid">
+      <div class="eco-card">
+        <div class="top"><h3>BizReady API</h3><span class="badge soon">Coming soon</span></div>
+        <p>Trigger AI roleplay scenarios from your own workflows and retrieve objective readiness scores for learners and teams.</p>
+        <a class="notify" href="../contact.html#contact-form">Join the early-access list →</a>
+      </div>
+      <div class="eco-card">
+        <div class="top"><h3>Analytics &amp; Reporting APIs</h3><span class="badge soon">Coming soon</span></div>
+        <p>Pull completions, progress, and skills data into your BI tools, and keep learning data flowing into the systems your leaders already use.</p>
+        <a class="notify" href="../contact.html#contact-form">Join the early-access list →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dev-bar">
+  <div class="wrap">
+    <div class="lbl">Built for developers</div>
+    <div class="items">
+      <span>REST · JSON</span>
+      <span>API Key (x-api-key) &amp; OAuth 2.0</span>
+      <span>SCIM 2.0 Standard (RFC 7644)</span>
+      <span>OpenAPI / Swagger Docs</span>
+    </div>
+  </div>
+</section>
+
+<section class="close-cta">
+  <div class="wrap">
+    <h2>Start building in minutes.</h2>
+    <p>Request your Billing ID and API Key, then explore every endpoint in the interactive Swagger docs.</p>
+    <div class="cta-row">
+      <a class="btn lg" href="../demo.html">Request API Access</a>
+      <a class="btn lg ghost" href="../contact.html#contact-form">Talk to Solutions Engineering</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand light" href="../index.html"><img class="mark" src="../assets/mark.svg" alt=""><span>BizLibrary</span></a>
+        <p>Workplace learning, AI roleplay readiness, and open enterprise APIs—backed by a Dedicated Client Experience Manager for every client.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <a href="../products/bizlms.html">BizLMS</a>
+        <a href="../products/bizready.html">BizReady</a>
+        <a href="../products/content-libraries.html">Content Libraries</a>
+        <a href="../products/bizskills.html">BizSkills</a>
+        <a href="../products/bizai.html">BizAI</a>
+      </div>
+      <div class="footer-col">
+        <h4>Use Cases</h4>
+        <a href="../solutions/compliance.html">Compliance &amp; Safety</a>
+        <a href="../solutions/onboarding.html">Onboarding</a>
+        <a href="../solutions/leadership.html">Leadership</a>
+        <a href="../solutions/sales-enablement.html">Sales &amp; Customer Service</a>
+        <a href="../solutions/upskilling.html">Upskilling</a>
+      </div>
+      <div class="footer-col">
+        <h4>Industries</h4>
+        <a href="../industries/manufacturing.html">Manufacturing</a>
+        <a href="../industries/healthcare.html">Healthcare</a>
+        <a href="../industries/financial-services.html">Financial Services</a>
+        <a href="../industries/retail.html">Retail Trade</a>
+        <a href="../industries/public-sector.html">Workplace Safety</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company &amp; APIs</h4>
+        <a href="../developers/index.html">Developers Portal</a>
+        <a href="../customers/index.html">Customer Stories</a>
+        <a href="../pricing.html">Pricing</a>
+        <a href="../why-bizlibrary.html">Why BizLibrary</a>
+        <a href="../contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 BizLibrary · All rights reserved.</div>
+      <div style="display:flex;gap:20px;flex-wrap:wrap">
+        <a href="https://content-api.bizlibrary.com/latest/document/index.html" target="_blank" rel="noopener">Content API Docs</a>
+        <a href="https://scim-api.bizlibrary.com/prod/about/index.html?urls.primaryName=scim-api-dev" target="_blank" rel="noopener">SCIM API Docs</a>
+        <a href="../contact.html">Legal &amp; Privacy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-sticky-cta" aria-label="Quick actions">
+  <div class="inner">
+      <a class="btn" href="../demo.html">Request a Demo</a>
+    </div>
+</div>
+
+<div class="libby" data-libby>
+  <div class="libby-panel" id="libby-panel" role="dialog" aria-label="Ask Libby" hidden>
+    <div class="libby-head">
+      <div class="libby-title"><span class="libby-dot" aria-hidden="true"></span><b>Ask Libby</b></div>
+      <button type="button" class="libby-close" aria-label="Close Ask Libby" data-libby-close>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p class="libby-intro">Hi, I'm Libby. Pick a question or jump straight to the page.</p>
+    <div class="libby-prompts">
+      <a href="../pricing.html">See pricing <span aria-hidden="true">→</span></a>
+      <a href="../developers/index.html">Ask about SCIM / Content API <span aria-hidden="true">→</span></a>
+      <a href="../products/bizready.html#roleplay-studio">Try BizReady demo <span aria-hidden="true">→</span></a>
+      <a href="../demo.html">Request a Demo <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="libby-foot">Prefer a person? <a href="../contact.html">Contact our team</a></div>
+  </div>
+  <button type="button" class="libby-launcher" aria-expanded="false" aria-controls="libby-panel" data-libby-toggle>
+    <span class="libby-dot" aria-hidden="true"></span><span>Ask Libby</span>
+  </button>
+</div>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+/* BizLibrary Global Design Tokens — Clean Canvas, Deep Teal Keynote, Mint Editorial */
+:root {
+  /* Core Brand Palette (Verified) */
+  --white: #FFFFFF;
+  --canvas: #F3F7F5;
+  --mint: #EAF6EE;
+  --mint2: #CCEED9;
+  --teal: #1C4A53;
+  --midnight: #16323E;
+  --green: #008932;      /* Primary CTA (4.54:1 WCAG AA with white text) */
+  --greenh: #4B8337;     /* Primary CTA hover */
+  --sig: #00AB3F;        /* Signature BizLibrary green for logo, accents, data */
+
+  /* Neutrals & Ink */
+  --ink: #2C2C2C;
+  --muted: #5C708A;
+  --line: #DAE4E7;
+  --line-dark: rgba(218, 228, 231, 0.16);
+  --surface-dark: #122A34;
+
+  /* Typography */
+  --head: 'Catamaran', 'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --body: 'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Layout & Spacing */
+  --wrap: 1240px;
+  --wrap-wide: 1320px;
+  --nav-h: 72px;
+
+  /* Radii & Elevation */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --shadow-stage: 0 1px 0 rgba(255,255,255,0.9) inset, 0 36px 80px -28px rgba(22,50,62,0.22), 0 8px 24px -10px rgba(22,50,62,0.10);
+  --shadow-dark: 0 1px 0 rgba(255,255,255,0.06) inset, 0 40px 90px -30px rgba(10,24,30,0.62);
+  --shadow-drop: 0 24px 56px -16px rgba(22,50,62,0.18), 0 4px 12px -4px rgba(22,50,62,0.08);
+}
